@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Eine Sudoku-Web-App mit drei Schwierigkeitsstufen, Validierung und Hinweisen.">
+    <title>Mistral Sudoku</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <p class="eyebrow">Mistral</p>
+        <h1>Sudoku</h1>
+        <p class="subtitle">Logik trainieren, Feld für Feld.</p>
+      </header>
+
+      <section class="game-panel" aria-label="Sudoku-Spiel">
+        <div class="toolbar">
+          <label for="difficulty">Schwierigkeit</label>
+          <select id="difficulty">
+            <option value="easy">Leicht</option>
+            <option value="medium" selected>Mittel</option>
+            <option value="hard">Schwer</option>
+          </select>
+          <button id="new-game" class="button primary" type="button">Neues Spiel</button>
+        </div>
+
+        <div class="stats" aria-label="Spielstatistik">
+          <div class="stat">
+            <span>Zeit</span>
+            <strong id="timer">00:00</strong>
+          </div>
+          <div class="stat">
+            <span>Fehler</span>
+            <strong id="mistakes">0</strong>
+          </div>
+          <div class="stat">
+            <span>Hinweise</span>
+            <strong id="hints">0</strong>
+          </div>
+        </div>
+
+        <div id="sudoku-grid" class="sudoku-grid" aria-label="Sudoku-Spielfeld"></div>
+        <p id="status" class="status" aria-live="polite">Sudoku wird geladen …</p>
+
+        <div id="number-pad" class="number-pad" aria-label="Zahlenwahl">
+          <button type="button" data-value="1">1</button>
+          <button type="button" data-value="2">2</button>
+          <button type="button" data-value="3">3</button>
+          <button type="button" data-value="4">4</button>
+          <button type="button" data-value="5">5</button>
+          <button type="button" data-value="6">6</button>
+          <button type="button" data-value="7">7</button>
+          <button type="button" data-value="8">8</button>
+          <button type="button" data-value="9">9</button>
+          <button id="clear-cell" class="clear-button" type="button" data-value="0">Löschen</button>
+        </div>
+
+        <div class="secondary-actions">
+          <button id="hint" class="button secondary" type="button">Hinweis</button>
+          <button id="reset" class="button secondary" type="button">Zurücksetzen</button>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <p>Wähle ein Feld und gib eine Zahl über das Nummernfeld oder die Tastatur ein.</p>
+      </footer>
+    </main>
+  </body>
+</html>
